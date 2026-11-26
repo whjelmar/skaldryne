@@ -1,6 +1,6 @@
 # Skaldryne — Product Requirements Document
 
-**Status:** Draft v0.8 · **Last updated:** 2026-11-02 · **Owner:** project maintainers
+**Status:** Draft v0.9 · **Last updated:** 2026-11-25 · **Owner:** project maintainers
 
 ---
 
@@ -184,6 +184,7 @@ This is the decision the rest of the document depends on. The alternative — st
 - **`MODEL-13` (P0) — Visibility is enforced at query time, including inside AI retrieval.** A secret that leaks through the chat interface is still leaked; filtering rendered output is not sufficient, because the generation itself must never see out-of-scope material. *Acceptance:* an adversarial prompt to the campaign assistant, issued by a player, cannot surface GM-private content.
 - **`MODEL-14` (P1) — Visibility can be scoped to named players.** A secret backstory, a private vision, or a handout passed to one character is visible to the GM and that player only. Three levels are not enough; the most important secrets at a table are usually between the GM and one person. *Acceptance:* a record scoped to one player is absent from every other player's search, chat, and rendered output.
 - **`MODEL-24` (P1) — More than one GM.** Co-GMs, and rotating GMs in a shared world, each hold their own GM-private material. GM-private visibility can be scoped to named GMs, and a GM can share prep with another GM without making it player-visible. *Acceptance:* in a two-GM campaign, a secret held by one GM is absent from the other's search, chat, and outputs until it is shared.
+- **`MODEL-39` (P1) — A GM can preview the campaign as a named player.** The GM picks a player and sees the interface exactly as that player would: search, chat, the reader, the graph (`NAV-02`), and rendered outputs, with that player's character-knowledge lens (`MODEL-18`). The preview is read-only, clearly marked on every screen, and runs under that player's audience on the server (`MODEL-13`), not as a GM view with content hidden in the interface. The player is not notified. *Rationale:* scoped secrets (`MODEL-14`) are only safe if the GM can check what each player can see before the next session, without asking the player. *Acceptance:* for a record scoped to player A, the GM's preview as player B shows no trace of it in search, chat, or the graph, and the preview as player A does; no action taken in preview changes the record.
 
 ### 3.6 Canon & continuity
 
@@ -381,7 +382,13 @@ Every output here is a **rendering of the record** (`MODEL-01`), never independe
 ## 8. Navigation & Visualization
 
 - **`NAV-01` (P1) — Interactive timeline** with multiple layouts, and editable, reorderable nodes.
-- **`NAV-02` (P1) — Relationship graph** across entities, factions, and locations, with filtering by type and time range.
+- **`NAV-02` (P1) — Relationship graph** across entities, factions, and locations, with filtering by type and time range. Each viewer's graph is built only from what they may see (`MODEL-13`):
+  - **Nodes and edges carry their own visibility.** An edge is a claim in its own right: a player may know the duke and the cult without knowing that the duke funds the cult.
+  - **Hidden content leaves no trace.** No placeholder nodes, no edges that lead nowhere, no counts of hidden connections, and no gaps in the layout, so the graph can never reveal that something exists (as in `NAV-16`).
+  - **Players have two lenses.** The default shows what their character knows (`MODEL-18`); the alternative shows everything the player may see (`MODEL-14`). Records scoped to a player, such as their backstory, appear only in that player's graph.
+  - **The graph grows through review.** A node or edge appears in a character's lens only once a review-accepted claim records that the character encountered or learned it (`PIPE-04`), or once the GM shares it.
+  - **GMs see the whole graph,** within any GM scoping (`MODEL-24`), and can check a player's graph through the player preview (`MODEL-39`).
+  *Rationale:* a relationship graph is the most compact summary of a campaign's secrets, so it must follow the same visibility rules as search and chat, and a player's graph should reward discovery rather than spoil it. *Acceptance:* in a fixture campaign where player A's backstory names an NPC and a secret edge, player B's graph, search, and graph filters show no trace of either; player A sees both; and a location player A's character enters appears in their character lens only after that session is reviewed.
 - **`NAV-03` (P1) — Bidirectional wiki linking** with `[[bracket]]` syntax, hover previews, and link integrity maintained through renames and aliasing. *Acceptance:* renaming an entity does not orphan existing links.
 - **`NAV-04` (P1) — Character arc view:** one character's history, relationships, and turning points over time.
 - **`NAV-05` (P2) — Interactive maps** with nested zoom, region shapes, routes, and party position.
@@ -409,6 +416,7 @@ Everything in this section rewards the group and the story. Each item is a campa
 - **`NAV-16` (P2) — Discovery progress.** A player can see how much of the world their character has uncovered: districts visited, factions met, how much of a known hierarchy is filled in. Progress is counted only over what that player may see (`MODEL-13`), and a total is shown only when the GM has made the total itself player-visible, so progress can never reveal that hidden content exists. Each player sees only their own progress. *Rationale:* it rewards curiosity about the world rather than any measure of how someone plays. *Acceptance:* adding a GM-private location changes no player's progress display.
 - **`NAV-17` (P2) — Recall prompts before a session.** Before play, a player can take a short, optional set of questions drawn from the player-safe recaps of recent sessions (`OUT-09`), to refresh what their character knows. Answers are not stored, scored, or shown to anyone else. *Acceptance:* every prompt cites the recap passage that answers it, and no prompt draws on content the player may not see.
 - **`NAV-18` (P2) — Credit for contributions to the record.** Award categories (`OUT-16`) can credit what players write into the record, such as journal entries, backstory, and in-character letters (`MODEL-07`, `SHARE-02`), as well as moments at the table. Nominations cite the contribution, and credit is for the writing, never for its volume. *Acceptance:* a contribution award opens the entry it celebrates, and no category is computed from word counts or entry counts.
+- **`NAV-19` (P1) — The campaign glossary is the spellchecker's dictionary.** Every text field where people write about the campaign checks spelling against the language dictionary plus the glossary (`CAP-28`): entity names, aliases (`MODEL-23`), and plugin terminology. Known names are never flagged. Near-misses of a known name are suggested, and an unknown word can be added to the glossary from the flag itself. Each person's dictionary holds only names they may see (`MODEL-13`), so a suggestion can never reveal hidden content. *Rationale:* invented names are the words a campaign uses most, and a standard spellchecker flags every one; browsers do not let a page add words to their built-in dictionary, so the interface supplies its own spellchecking. *Acceptance:* a player typing a near-miss of a GM-private NPC's name gets no suggestion of that name, and a GM typing it does.
 
 ---
 
@@ -606,13 +614,13 @@ Milestone 1a comes first, because every later milestone assumes the players are 
 
 #### 1a — The table joins in
 
-Scope: `CAP-02`, `CAP-04`, `CAP-06`, `CAP-19`, `CAP-20`, `CAP-31` · `MODEL-14`, `MODEL-16`, `MODEL-17`, `MODEL-24`, `MODEL-26`, `MODEL-31` · `PIPE-09` · `OUT-08`, `OUT-19` · `QRY-10`, `QRY-11` · `MSG-01`–`MSG-05` · `INT-03`, `INT-10` · `INF-08` · `SAFE-02`, `SAFE-07`–`SAFE-09` · `GUIDE-01`–`GUIDE-04` · `NFR-12`.
+Scope: `CAP-02`, `CAP-04`, `CAP-06`, `CAP-19`, `CAP-20`, `CAP-31` · `MODEL-14`, `MODEL-16`, `MODEL-17`, `MODEL-24`, `MODEL-26`, `MODEL-31`, `MODEL-39` · `PIPE-09` · `OUT-08`, `OUT-19` · `QRY-10`, `QRY-11` · `MSG-01`–`MSG-05` · `INT-03`, `INT-10` · `INF-08` · `SAFE-02`, `SAFE-07`–`SAFE-09` · `GUIDE-01`–`GUIDE-04` · `NFR-12`.
 
 **Exit criteria:** a group plays over a voice channel with the bot recording, takes something off the record, and bookmarks moments; the GM whispers one player through that player's chosen channel; the next session is scheduled from a poll; a play-by-post channel becomes reviewable segments; a session that would exceed its budget waits for the operator's choice; a new player joins from an invite and completes onboarding without the GM's help; and a player can block another participant.
 
 #### 1b — A deeper record
 
-Scope: `MODEL-06`, `MODEL-08`, `MODEL-15`, `MODEL-18`–`MODEL-21`, `MODEL-27`–`MODEL-30`, `MODEL-33`–`MODEL-35`, `MODEL-37`, `MODEL-38` · `CAP-16`, `CAP-18`, `CAP-29`, `CAP-30` · `PIPE-11`, `PIPE-14`, `PIPE-15` · `OUT-02`, `OUT-06`, `OUT-15` · `QRY-05`, `QRY-07`, `QRY-09`, `QRY-13` · `NAV-01`–`NAV-04`, `NAV-08`–`NAV-10` · `SHARE-03` · `INT-04` · `OWN-11` · `NFR-14`.
+Scope: `MODEL-06`, `MODEL-08`, `MODEL-15`, `MODEL-18`–`MODEL-21`, `MODEL-27`–`MODEL-30`, `MODEL-33`–`MODEL-35`, `MODEL-37`, `MODEL-38` · `CAP-16`, `CAP-18`, `CAP-29`, `CAP-30` · `PIPE-11`, `PIPE-14`, `PIPE-15` · `OUT-02`, `OUT-06`, `OUT-15` · `QRY-05`, `QRY-07`, `QRY-09`, `QRY-13` · `NAV-01`–`NAV-04`, `NAV-08`–`NAV-10`, `NAV-19` · `SHARE-03` · `INT-04` · `OWN-11` · `NFR-14`.
 
 **Exit criteria:** a fifty-session backlog imports, with later sessions diffed against earlier canon, and is reviewed in bulk by handling only its flagged items; a wrongly accepted session is reverted and reviewed again; an old session is re-extracted after a template upgrade; the GM prepares the next session from the prep brief alone; the record answers what a character knew, held, and had on their sheet at any session; a contradiction and a retcon are each resolved in review; and the timeline, graph, quest board, and roster each open to their evidence.
 
@@ -728,3 +736,4 @@ These need an answer before the milestone shown. Owners are roles until the proj
 | 0.6 | 2026-11-02 | Added spoken queries with spoken answers, heard only on the asker's device and kept out of the record (`QRY-11`), with a documented spoken lookup latency target (`NFR-05`), and voice queries through the voice-channel bot (`QRY-12`). |
 | 0.7 | 2026-11-02 | Added contradictions that are raised once and stay settled across re-runs (`MODEL-34`), typed character belief states that can be false (`MODEL-35`), and evidence anchors that survive edits to their source (`MODEL-36`, P0). |
 | 0.8 | 2026-11-02 | Added mysteries as tracked objects with a GM-private "deliberately open" status (`MODEL-37`), checking GM prep against canon (`QRY-13`), and private knowledge-conflict flags for the GM that never judge players (`MODEL-38`). |
+| 0.9 | 2026-11-25 | Made the relationship graph follow visibility: nodes and edges carry their own visibility, hidden content leaves no trace, and players see a character-knowledge lens by default (`NAV-02`). Added previewing the campaign as a named player (`MODEL-39`), and spellchecking against the campaign glossary, limited to names each person may see (`NAV-19`). |
