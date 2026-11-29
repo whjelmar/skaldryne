@@ -22,7 +22,7 @@ Each file here records one decision: what was decided, why, what else was consid
 | [0001](0001-default-inference-configuration.md) | Local models by default, with setup suggesting a hosted provider on weak hardware | Accepted | Open decision 1 | 0a |
 | [0002](0002-evaluation-fixture-sources.md) | Evaluation fixtures come from five sources, reported separately | Accepted | Open decision 3 | 0a |
 | [0003](0003-local-reference-hardware.md) | One reference machine with a 16 GB GPU, and two unpromised profiles | Accepted | Open decision 4 | 0a |
-| [0004](0004-language-runtime-and-repository.md) | TypeScript on Node.js, in one repository | Accepted | — | 0a |
+| [0004](0004-language-runtime-and-repository.md) | TypeScript on Node.js, in one repository | Superseded by [0019](0019-single-package-repository.md) | — | 0a |
 | [0005](0005-record-storage.md) | PostgreSQL holds the record, the search indexes, and the job queue | Accepted | — | 0a |
 | [0006](0006-record-model.md) | Append-only claim versions, evidence anchored to stable source blocks, redaction as the one erasure | Accepted | — | 0a |
 | [0007](0007-visibility-enforcement.md) | Row-level security on every read, and one reader that builds model context as the GM, one person, or the whole table | Accepted | — | 0a |
@@ -35,6 +35,7 @@ Each file here records one decision: what was decided, why, what else was consid
 | [0014](0014-local-speech-server.md) | Our own speech server, on faster-whisper and pyannote | Accepted | — | 0a |
 | [0017](0017-database-tooling.md) | Drizzle ORM for queries; graphile-migrate, with a hook that drops invalid indexes, for migrations | Superseded by [0018](0018-database-tooling-after-follow-ups.md) | — | 0a |
 | [0018](0018-database-tooling-after-follow-ups.md) | Drizzle ORM for queries; graphile-migrate with `IF NOT EXISTS` index files and the invalid-index hook; two CI schema checks, with every index declared in the Drizzle schema | Accepted | — | 0a |
+| [0019](0019-single-package-repository.md) | TypeScript on Node.js, in one repository and one package, with `#` subpath imports instead of workspaces | Accepted | — | 0a |
 
 ## Not yet decided
 

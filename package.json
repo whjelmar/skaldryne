@@ -1,0 +1,38 @@
+{
+  "name": "skaldryne",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.8.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "imports": {
+    "#inference": {
+      "development": "./packages/inference/src/index.ts",
+      "default": "./dist/packages/inference/src/index.js"
+    },
+    "#pipeline": {
+      "development": "./packages/pipeline/src/index.ts",
+      "default": "./dist/packages/pipeline/src/index.js"
+    },
+    "#record": {
+      "development": "./packages/record/src/index.ts",
+      "default": "./dist/packages/record/src/index.js"
+    },
+    "#templates": {
+      "development": "./packages/templates/src/index.ts",
+      "default": "./dist/packages/templates/src/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

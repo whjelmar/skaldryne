@@ -1,0 +1,4 @@
+# One package, no workspaces: the repository lives on an SMB share where
+# Windows cannot create symlinks or junctions (decision 0019).
+nodeLinker: hoisted
+packageImportMethod: copy

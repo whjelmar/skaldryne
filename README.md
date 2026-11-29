@@ -12,3 +12,16 @@ Separate commercial licensing may be available for uses beyond the community lic
 See [`LICENSE`](LICENSE) and [`LICENSING.md`](LICENSING.md) for details.
 
 **Your campaign remains your campaign.** The Skaldryne software license does not transfer ownership of your campaign data to the project.
+
+## Development
+
+You need Node.js 24 (see [`.nvmrc`](.nvmrc)) and pnpm, at the version pinned in `package.json`.
+
+```sh
+pnpm install
+node --run typecheck
+node --run test
+node --run build
+```
+
+Run scripts with `node --run`, not `pnpm run`: `pnpm run` fails when the repository is on a mapped network drive ([decision 0019](docs/decisions/0019-single-package-repository.md)). The repository is one package. Library directories are imported by name (`#record`, `#inference`, `#pipeline`, `#templates`), and development code runs directly under Node with `--conditions=development`.
