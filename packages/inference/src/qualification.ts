@@ -4,10 +4,12 @@
  * stage's score next to its reference result and floor. This is the harness; the evaluation suite
  * (decision 0020, slice 4) supplies the real cases, references and floors.
  */
-import type { LanguageModel, OutputSchema } from "./capabilities.ts";
+import { z } from "zod";
+import type { LanguageModel } from "./capabilities.ts";
 import type { Inference } from "./config.ts";
 import { InferenceError } from "./errors.ts";
 import { capabilityOf, type Capability, type LanguageModelStage, type Stage } from "./stages.ts";
+import { zodSchema } from "./zod.ts";
 
 /** A capability of the kind the case's stage uses. */
 export type CapabilityFor<S extends Stage> = S extends LanguageModelStage
@@ -126,49 +128,19 @@ interface ConformanceFact {
   readonly mentions: number;
 }
 
-const conformanceSchema: OutputSchema<{ facts: ConformanceFact[] }> = {
-  name: "conformance_facts",
-  jsonSchema: {
-    type: "object",
-    additionalProperties: false,
-    required: ["facts"],
-    properties: {
-      facts: {
-        type: "array",
-        items: {
-          type: "object",
-          additionalProperties: false,
-          required: ["name", "kind", "mentions"],
-          properties: {
-            name: { type: "string" },
-            kind: { type: "string", enum: ["person", "place", "item"] },
-            mentions: { type: "integer", minimum: 1 },
-          },
-        },
-      },
-    },
-  },
-  validate(value) {
-    const issues: string[] = [];
-    if (typeof value !== "object" || value === null || Array.isArray(value)) return { ok: false, issues: ["the output must be an object"] };
-    const keys = Object.keys(value);
-    if (keys.some((k) => k !== "facts")) issues.push("only the property facts is allowed");
-    const facts = (value as { facts?: unknown }).facts;
-    if (!Array.isArray(facts)) return { ok: false, issues: [...issues, "facts must be an array"] };
-    facts.forEach((fact: unknown, i) => {
-      if (typeof fact !== "object" || fact === null) {
-        issues.push(`facts[${i}] must be an object`);
-        return;
-      }
-      const f = fact as Record<string, unknown>;
-      if (Object.keys(f).some((k) => !["name", "kind", "mentions"].includes(k))) issues.push(`facts[${i}] has extra properties`);
-      if (typeof f["name"] !== "string") issues.push(`facts[${i}].name must be a string`);
-      if (!["person", "place", "item"].includes(f["kind"] as string)) issues.push(`facts[${i}].kind must be person, place or item`);
-      if (!Number.isInteger(f["mentions"]) || (f["mentions"] as number) < 1) issues.push(`facts[${i}].mentions must be a positive integer`);
-    });
-    return issues.length === 0 ? { ok: true, value: { facts: facts as ConformanceFact[] } } : { ok: false, issues };
-  },
-};
+const conformanceSchema = zodSchema(
+  "conformance_facts",
+  z.strictObject({
+    facts: z.array(
+      z.strictObject({
+        name: z.string(),
+        kind: z.enum(["person", "place", "item"]),
+        mentions: z.int().min(1),
+      }),
+    ),
+  }),
+);
+
 
 const CONFORMANCE_TEXT = [
   "Brannoc the smith sold a silver lantern to Ysolde in the market of Carrow.",

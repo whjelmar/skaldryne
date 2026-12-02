@@ -15,6 +15,7 @@ export {
 } from "./config.ts";
 export { OpenAiCompatibleChatModel, OpenAiCompatibleEmbedder, type StructuredOutputMode } from "./openai-compatible.ts";
 export { SpeechServerDiarizer, SpeechServerTranscriber } from "./speech-server.ts";
+export { zodSchema } from "./zod.ts";
 export {
   ScriptedDiarizer,
   ScriptedEmbedder,

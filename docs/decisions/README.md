@@ -36,6 +36,7 @@ Each file here records one decision: what was decided, why, what else was consid
 | [0017](0017-database-tooling.md) | Drizzle ORM for queries; graphile-migrate, with a hook that drops invalid indexes, for migrations | Superseded by [0018](0018-database-tooling-after-follow-ups.md) | — | 0a |
 | [0018](0018-database-tooling-after-follow-ups.md) | Drizzle ORM for queries; graphile-migrate with `IF NOT EXISTS` index files and the invalid-index hook; two CI schema checks, with every index declared in the Drizzle schema | Accepted | — | 0a |
 | [0019](0019-single-package-repository.md) | TypeScript on Node.js, in one repository and one package, with `#` subpath imports instead of workspaces | Accepted | — | 0a |
+| [0037](0037-output-validation-library.md) | Zod 4 for output schemas and validation | Accepted | — | 0a |
 
 ## Not yet decided
 
