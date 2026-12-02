@@ -2,7 +2,8 @@
 
 ## Runtime and tooling
 
-- **Node.js on its current Active LTS line, with pnpm.** This overrides any global preference for Bun: do not use `bun`, `bunx`, or Bun-only APIs, and do not commit Bun lockfiles. See [decision 0004](docs/decisions/0004-language-runtime-and-repository.md).
+- **Node.js on its current Active LTS line, with pnpm.** This overrides any global preference for Bun: do not use `bun`, `bunx`, or Bun-only APIs, and do not commit Bun lockfiles. See [decision 0019](docs/decisions/0019-single-package-repository.md).
+- **One package, no workspaces.** The repository lives on an SMB share where links can't be created. Import library directories by their `#` name (`#record`, `#pipeline`, …), never by a relative path into another directory. Run scripts with `node --run <script>`, not `pnpm run`.
 - Use `pnpm` / `pnpm dlx` for packages and one-off tools, the TypeScript compiler for type checking, and Vitest for tests.
 - Application code is TypeScript and prefers web-standard APIs (`fetch`, `Request`, `Response`, Web Streams, Web Crypto) over runtime-specific ones.
 - Python is allowed only inside model servers behind the inference interface (for example a local speech server).

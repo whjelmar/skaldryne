@@ -1,0 +1,3 @@
+# graphile-migrate hashes migration files byte for byte (decision 0018).
+db/migrations/**/*.sql text eol=lf
+.gmrc text eol=lf

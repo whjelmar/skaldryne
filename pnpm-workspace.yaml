@@ -1,0 +1,9 @@
+# One package, no workspaces: the repository lives on an SMB share where
+# Windows cannot create symlinks or junctions (decision 0019).
+nodeLinker: hoisted
+packageImportMethod: copy
+
+# Dependency build scripts run only when listed here. esbuild (pulled in by
+# drizzle-kit) works from its platform package without its postinstall.
+allowBuilds:
+  esbuild: false
