@@ -8,5 +8,5 @@
     "sourceMap": true
   },
   "include": ["packages/*/src", "apps/*/src", "eval/src"],
-  "exclude": ["**/*.test.ts"]
+  "exclude": ["**/*.test.ts", "**/test-support/**"]
 }
