@@ -1,0 +1,12 @@
+/*
+ * graphile-migrate configuration (decision 0018). JSON5.
+ * Connection strings come from DATABASE_URL (migration role), SHADOW_DATABASE_URL and
+ * ROOT_DATABASE_URL; for development they are in db/dev/dev.env.
+ */
+{
+  migrationsFolder: "./db/migrations",
+
+  // Drops indexes left invalid by an interrupted CREATE INDEX CONCURRENTLY, so the
+  // IF NOT EXISTS index file that follows rebuilds them (decision 0018).
+  beforeAllMigrations: [{ _: "sql", file: "hooks/drop-invalid-indexes.sql" }],
+}

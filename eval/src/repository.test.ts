@@ -5,7 +5,9 @@ import { describe, expect, it } from "vitest";
 
 const libraries = ["#record", "#inference", "#templates", "#pipeline"] as const;
 
-describe("repository layout", () => {
+// Importing the libraries loads their dependencies, which takes several seconds when node_modules
+// sits on a network share (decision 0019).
+describe("repository layout", { timeout: 60_000 }, () => {
   it.each(libraries)("resolves %s from source", async (name) => {
     await expect(import(name)).resolves.toBeDefined();
   });

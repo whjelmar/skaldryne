@@ -1,0 +1,21 @@
+# Development database only. The shipped composition (decision 0010) comes in a later slice.
+# Bound to the loopback address; the passwords in db/dev/ are for local development and CI only.
+name: skaldryne-dev
+
+services:
+  db:
+    build: ./db/dev
+    image: skaldryne-dev-db:18
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      retries: 30
+
+volumes:
+  db-data:

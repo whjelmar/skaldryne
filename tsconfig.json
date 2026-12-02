@@ -27,5 +27,5 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["packages/*/src", "apps/*/src", "eval/src", "vitest.config.ts"]
+  "include": ["packages/*/src", "apps/*/src", "eval/src", "db/test", "vitest.config.ts"]
 }
