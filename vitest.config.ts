@@ -14,7 +14,7 @@ export default defineConfig({
         // Needs PostgreSQL: `node --run db:up` locally, a service container in CI.
         test: {
           name: "db",
-          include: ["{packages,apps}/*/src/**/*.db.test.ts", "db/test/**/*.db.test.ts"],
+          include: ["{packages,apps}/*/src/**/*.db.test.ts", "eval/src/**/*.db.test.ts", "db/test/**/*.db.test.ts"],
           globalSetup: ["db/test/global-setup.ts"],
           fileParallelism: false,
         },

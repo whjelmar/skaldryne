@@ -34,7 +34,8 @@
     "db:commit": "node --env-file-if-exists=db/dev/dev.env node_modules/graphile-migrate/dist/cli.js commit",
     "db:uncommit": "node --env-file-if-exists=db/dev/dev.env node_modules/graphile-migrate/dist/cli.js uncommit",
     "db:watch": "node --env-file-if-exists=db/dev/dev.env node_modules/graphile-migrate/dist/cli.js watch",
-    "test:db": "vitest run --project db"
+    "test:db": "vitest run --project db",
+    "eval": "node --conditions=development --env-file-if-exists=db/dev/dev.env eval/src/cli.ts"
   },
   "devDependencies": {
     "@types/node": "24.19.4",
