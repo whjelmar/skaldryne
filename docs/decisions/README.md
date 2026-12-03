@@ -54,6 +54,7 @@ Each file here records one decision: what was decided, why, what else was consid
 | [0035](0035-image-generation.md) | Core ships no image generation; a plugin may add it, labelled and off by default | Accepted | Open decision 12 | Phase 2 |
 | [0036](0036-schema-check-command.md) | An operator command runs the schema catalog comparison against a deployed database | Accepted | — | — |
 | [0037](0037-output-validation-library.md) | Zod 4 for output schemas and validation | Accepted | — | 0a |
+| [0038](0038-recorded-model-answers-in-ci.md) | CI scores the evaluation suite on recorded model answers | Accepted | — | 0a |
 
 ## Not yet decided
 
