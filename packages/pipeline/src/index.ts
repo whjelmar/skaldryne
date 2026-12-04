@@ -1,5 +1,6 @@
 /** Pipeline stages and jobs (decision 0009). */
 export { matchBlocks, splitBlocks, type BlockChange, type BlockMatch, type MatchedBlock, type PreviousBlock } from "./blocks.ts";
+export { canonicalJson, sha256 } from "./hash.ts";
 export { confidence, isHeld, type Signals, type Verdict } from "./confidence.ts";
 export {
   cancelRun,
@@ -25,4 +26,4 @@ export {
   type WorkerOptions,
   type WorkOutcome,
 } from "./run.ts";
-export { extract, extractionWindows, resolve, verify, type StageIO } from "./stages.ts";
+export { extract, extractionWindows, resolve, uuidFrom, verify, type StageIO } from "./stages.ts";

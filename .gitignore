@@ -148,3 +148,6 @@ Plans/
 # Third-party datasets for local exploration and testing (never committed)
 /data/
 /show/
+
+# Evaluation reports (written by node --run eval)
+/eval/reports/

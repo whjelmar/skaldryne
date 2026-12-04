@@ -49,3 +49,5 @@ jobs:
       - run: psql "postgres://postgres:postgres@127.0.0.1:55433/postgres" -v ON_ERROR_STOP=1 -f db/dev/init.sql
       - run: node --run db:migrate
       - run: node --run test:db
+      # The evaluation suite on recorded model answers (decisions 0020, 0038).
+      - run: node --run eval
