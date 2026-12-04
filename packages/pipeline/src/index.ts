@@ -1,2 +1,28 @@
 /** Pipeline stages and jobs (decision 0009). */
-export {};
+export { matchBlocks, splitBlocks, type BlockChange, type BlockMatch, type MatchedBlock, type PreviousBlock } from "./blocks.ts";
+export { confidence, isHeld, type Signals, type Verdict } from "./confidence.ts";
+export {
+  cancelRun,
+  ingestText,
+  pauseRun,
+  PipelineWorker,
+  reprocess,
+  resumeRun,
+  retryRun,
+  runCosts,
+  runReport,
+  runStatus,
+  TEXT_STAGES,
+  type CostLine,
+  type Ingested,
+  type JobFailure,
+  type PipelineInference,
+  type RunCosts,
+  type RunReport,
+  type RunStatus,
+  type TextSourceInput,
+  type TextStage,
+  type WorkerOptions,
+  type WorkOutcome,
+} from "./run.ts";
+export { extract, extractionWindows, resolve, verify, type StageIO } from "./stages.ts";

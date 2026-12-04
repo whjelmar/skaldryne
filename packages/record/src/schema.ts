@@ -8,6 +8,7 @@ import {
   boolean,
   check,
   date,
+  doublePrecision,
   foreignKey,
   index,
   integer,
@@ -557,5 +558,139 @@ export const redaction = pgTable(
       foreignColumns: [person.tenantId, person.id],
     }),
     ...visible(sql`audience_in_campaign(tenant_id, campaign_id) and audience_kind() = 'gm'`),
+  ],
+);
+
+// Pipeline execution (decision 0009). The GM's alone: prompts and model output derived from sources.
+const gmOnly = () => visible(sql`audience_writes(tenant_id, campaign_id)`);
+const inputHashCheck = (table: string) =>
+  check(`${table}_input_hash_check`, sql`input_hash ~ '^sha256:[0-9a-f]{64}$'`);
+
+export const pipelineRun = pgTable(
+  "pipeline_run",
+  {
+    tenantId: tenantId(),
+    campaignId: campaignId(),
+    id: id(),
+    sourceVersionId: uuid("source_version_id").notNull(),
+    status: text("status").default("running").notNull(),
+    createdAt: createdAt(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+  },
+  (t) => [
+    primaryKey({ name: "pipeline_run_pkey", columns: [t.tenantId, t.campaignId, t.id] }),
+    foreignKey({
+      name: "pipeline_run_tenant_id_campaign_id_source_version_id_fkey",
+      columns: [t.tenantId, t.campaignId, t.sourceVersionId],
+      foreignColumns: [sourceVersion.tenantId, sourceVersion.campaignId, sourceVersion.id],
+    }).onDelete("cascade"),
+    index("pipeline_run_source_version_idx").on(t.tenantId, t.campaignId, t.sourceVersionId),
+    check("pipeline_run_status_check", sql`status in ('running', 'paused', 'cancelled', 'failed', 'succeeded')`),
+    ...gmOnly(),
+  ],
+);
+
+export const pipelineJob = pgTable(
+  "pipeline_job",
+  {
+    tenantId: tenantId(),
+    campaignId: campaignId(),
+    id: id(),
+    runId: uuid("run_id").notNull(),
+    stage: text("stage").notNull(),
+    status: text("status").default("queued").notNull(),
+    slot: text("slot"),
+    attempts: integer("attempts").default(0).notNull(),
+    runAfter: timestamp("run_after", { withTimezone: true }).defaultNow().notNull(),
+    leaseUntil: timestamp("lease_until", { withTimezone: true }),
+    worker: text("worker"),
+    inputHash: text("input_hash"),
+    failure: jsonb("failure"),
+    createdAt: createdAt(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+  },
+  (t) => [
+    primaryKey({ name: "pipeline_job_pkey", columns: [t.tenantId, t.campaignId, t.id] }),
+    unique("pipeline_job_tenant_id_campaign_id_run_id_stage_key").on(t.tenantId, t.campaignId, t.runId, t.stage),
+    foreignKey({
+      name: "pipeline_job_tenant_id_campaign_id_run_id_fkey",
+      columns: [t.tenantId, t.campaignId, t.runId],
+      foreignColumns: [pipelineRun.tenantId, pipelineRun.campaignId, pipelineRun.id],
+    }).onDelete("cascade"),
+    index("pipeline_job_ready_idx").on(t.runAfter).where(sql`status in ('queued', 'running')`),
+    check(
+      "pipeline_job_stage_check",
+      sql`stage in ('ingest', 'transcribe', 'diarize', 'segment', 'extract', 'verify', 'resolve', 'diff')`,
+    ),
+    check("pipeline_job_status_check", sql`status in ('queued', 'running', 'succeeded', 'failed', 'cancelled')`),
+    check("pipeline_job_attempts_check", sql`attempts >= 0`),
+    inputHashCheck("pipeline_job"),
+    check("pipeline_job_failure_check", sql`jsonb_typeof(failure) = 'object'`),
+    ...gmOnly(),
+  ],
+);
+
+export const stageOutput = pgTable(
+  "stage_output",
+  {
+    tenantId: tenantId(),
+    campaignId: campaignId(),
+    sourceVersionId: uuid("source_version_id").notNull(),
+    stage: text("stage").notNull(),
+    inputHash: text("input_hash").notNull(),
+    output: jsonb("output").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    primaryKey({
+      name: "stage_output_pkey",
+      columns: [t.tenantId, t.campaignId, t.sourceVersionId, t.stage, t.inputHash],
+    }),
+    foreignKey({
+      name: "stage_output_tenant_id_campaign_id_source_version_id_fkey",
+      columns: [t.tenantId, t.campaignId, t.sourceVersionId],
+      foreignColumns: [sourceVersion.tenantId, sourceVersion.campaignId, sourceVersion.id],
+    }).onDelete("cascade"),
+    check("stage_output_stage_check", sql`stage ~ '^[a-z][a-z_]*$'`),
+    inputHashCheck("stage_output"),
+    ...gmOnly(),
+  ],
+);
+
+export const modelCall = pgTable(
+  "model_call",
+  {
+    tenantId: tenantId(),
+    campaignId: campaignId(),
+    id: id(),
+    runId: uuid("run_id").notNull(),
+    stage: text("stage").notNull(),
+    backend: text("backend").notNull(),
+    model: text("model").notNull(),
+    costUnit: text("cost_unit").notNull(),
+    estimate: doublePrecision("estimate").notNull(),
+    cost: doublePrecision("cost").notNull(),
+    durationMs: doublePrecision("duration_ms").notNull(),
+    attempts: integer("attempts").notNull(),
+    inputTokens: integer("input_tokens"),
+    outputTokens: integer("output_tokens"),
+    templateId: text("template_id"),
+    templateVersion: text("template_version"),
+    prompt: jsonb("prompt"),
+    failed: boolean("failed").default(false).notNull(),
+    recordedAt: timestamp("recorded_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    primaryKey({ name: "model_call_pkey", columns: [t.tenantId, t.campaignId, t.id] }),
+    foreignKey({
+      name: "model_call_tenant_id_campaign_id_run_id_fkey",
+      columns: [t.tenantId, t.campaignId, t.runId],
+      foreignColumns: [pipelineRun.tenantId, pipelineRun.campaignId, pipelineRun.id],
+    }).onDelete("cascade"),
+    index("model_call_run_idx").on(t.tenantId, t.campaignId, t.runId),
+    check("model_call_cost_unit_check", sql`cost_unit in ('usd', 'tokens', 'seconds')`),
+    check("model_call_attempts_check", sql`attempts >= 0`),
+    check("model_call_prompt_check", sql`jsonb_typeof(prompt) = 'array'`),
+    ...gmOnly(),
   ],
 );
