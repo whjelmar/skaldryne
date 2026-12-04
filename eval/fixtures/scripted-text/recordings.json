@@ -1,0 +1,967 @@
+{
+  "format": 1,
+  "recordings": {
+    "sha256:0fcaec975e2c0f07f7165faccc27e3be2926e9d1f163504734350b873c99064a": {
+      "attempts": 1,
+      "backend": "local-llm",
+      "model": "Qwen3-14B-Q4_K_M",
+      "quantisation": "Q4_K_M",
+      "stage": "extraction",
+      "template": {
+        "id": "extract.claims",
+        "version": "2"
+      },
+      "usage": {
+        "inputTokens": 1005,
+        "outputTokens": 1047
+      },
+      "value": {
+        "claims": [
+          {
+            "evidence": [
+              {
+                "id": "p2",
+                "quote": "The town sits where the Mirrow river splits in two"
+              }
+            ],
+            "predicate": "located_in",
+            "subject": "Greywater",
+            "subject_type": "location",
+            "value": "Mirrow river"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p2",
+                "quote": "the old stone bridge at Greywater is out, washed away by the spring floods."
+              }
+            ],
+            "predicate": "has_feature",
+            "subject": "Greywater",
+            "subject_type": "location",
+            "value": "old stone bridge"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p5",
+                "quote": "We took rooms at the Drowned Lantern, an inn run by a one-eyed man called Marrow."
+              }
+            ],
+            "predicate": "has_inn",
+            "subject": "Greywater",
+            "subject_type": "location",
+            "value": "Drowned Lantern"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p5",
+                "quote": "We took rooms at the Drowned Lantern, an inn run by a one-eyed man called Marrow."
+              }
+            ],
+            "predicate": "works_at",
+            "subject": "Marrow",
+            "subject_type": "npc",
+            "value": "Drowned Lantern"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p6",
+                "quote": "She called herself Vessa Thorn. Marrow said the locals call her the Grey Lady."
+              }
+            ],
+            "predicate": "known_as",
+            "subject": "Vessa Thorn",
+            "subject_type": "pc",
+            "value": "Grey Lady"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p7",
+                "quote": "Vessa hired us to find her missing brother, Tobias Thorn."
+              }
+            ],
+            "predicate": "hired",
+            "subject": "Vessa Thorn",
+            "subject_type": "pc",
+            "value": "party"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p7",
+                "quote": "She paid us forty silver up front."
+              }
+            ],
+            "predicate": "paid",
+            "subject": "Vessa Thorn",
+            "subject_type": "pc",
+            "value": "40 silver"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p9",
+                "quote": "Tobias Thorn runs smuggled wine up the river."
+              }
+            ],
+            "predicate": "occupation",
+            "subject": "Tobias Thorn",
+            "subject_type": "npc",
+            "value": "smuggled wine"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p11",
+                "quote": "Marrow told us the dragon Saelvor still sleeps under the Sunken Chapel"
+              }
+            ],
+            "predicate": "located_in",
+            "subject": "Saelvor",
+            "subject_type": "creature",
+            "value": "Sunken Chapel"
+          }
+        ],
+        "entities": [
+          {
+            "aliases": [
+              "Greywater"
+            ],
+            "name": "Greywater",
+            "type": "location"
+          },
+          {
+            "aliases": [
+              "Mirrow river"
+            ],
+            "name": "Mirrow river",
+            "type": "location"
+          },
+          {
+            "aliases": [
+              "Brann"
+            ],
+            "name": "Brann",
+            "type": "pc"
+          },
+          {
+            "aliases": [
+              "Ilse"
+            ],
+            "name": "Ilse",
+            "type": "pc"
+          },
+          {
+            "aliases": [
+              "Marrow"
+            ],
+            "name": "Marrow",
+            "type": "npc"
+          },
+          {
+            "aliases": [
+              "Drowned Lantern"
+            ],
+            "name": "Drowned Lantern",
+            "type": "location"
+          },
+          {
+            "aliases": [
+              "Vessa Thorn",
+              "Grey Lady"
+            ],
+            "name": "Vessa Thorn",
+            "type": "pc"
+          },
+          {
+            "aliases": [
+              "Tobias Thorn"
+            ],
+            "name": "Tobias Thorn",
+            "type": "npc"
+          },
+          {
+            "aliases": [
+              "Saelvor"
+            ],
+            "name": "Saelvor",
+            "type": "creature"
+          },
+          {
+            "aliases": [
+              "Sunken Chapel"
+            ],
+            "name": "Sunken Chapel",
+            "type": "location"
+          }
+        ]
+      }
+    },
+    "sha256:154798d23b2d16ab59cd166b7b21fc0b8a2385e61cde09110299335d5c7f497e": {
+      "attempts": 1,
+      "backend": "local-llm",
+      "model": "Qwen3-14B-Q4_K_M",
+      "quantisation": "Q4_K_M",
+      "stage": "citation_check",
+      "template": {
+        "id": "verify.citations",
+        "version": "1"
+      },
+      "usage": {
+        "inputTokens": 1170,
+        "outputTokens": 348
+      },
+      "value": {
+        "results": [
+          {
+            "id": "c1",
+            "reason": "The passage explicitly states that Vessa Thorn is the daughter of the Hollow King.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c2",
+            "reason": "The passage explicitly states that Vessa Thorn hides the fact from the party and from the town.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c3",
+            "reason": "The passage explicitly states that there is a vault under the Drowned Lantern.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c4",
+            "reason": "The passage explicitly states that only Vessa Thorn and Marrow know the vault password.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c5",
+            "reason": "The passage explicitly states that the party will meet Oskar the ferryman in the next session.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c6",
+            "reason": "The passage explicitly states that Oskar the ferryman will be met at Greywater Crossing.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c7",
+            "reason": "The passage explicitly states that Saelvor sleeps in the Sunken Chapel.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c8",
+            "reason": "The passage explicitly states that Saelvor has not been seen in a hundred years.",
+            "verdict": "supported"
+          }
+        ]
+      }
+    },
+    "sha256:3e3ddeb78283c61e692c5c1e991b4c4346f110901610602a2436cf2c08d5f5ee": {
+      "attempts": 1,
+      "backend": "local-llm",
+      "model": "Qwen3-14B-Q4_K_M",
+      "quantisation": "Q4_K_M",
+      "stage": "citation_check",
+      "template": {
+        "id": "verify.citations",
+        "version": "1"
+      },
+      "usage": {
+        "inputTokens": 356,
+        "outputTokens": 64
+      },
+      "value": {
+        "results": [
+          {
+            "id": "c9",
+            "reason": "The passage explicitly states that Saelvor sleeps under the Sunken Chapel, directly supporting the claim that Saelvor is located in the Sunken Chapel.",
+            "verdict": "supported"
+          }
+        ]
+      }
+    },
+    "sha256:5888ed098f99f86a5cdcb7f3c7c97e665718cdf58e7d741e186b9ade1521fe6e": {
+      "attempts": 1,
+      "backend": "local-llm",
+      "model": "Qwen3-14B-Q4_K_M",
+      "quantisation": "Q4_K_M",
+      "stage": "extraction",
+      "template": {
+        "id": "extract.claims",
+        "version": "2"
+      },
+      "usage": {
+        "inputTokens": 1004,
+        "outputTokens": 633
+      },
+      "value": {
+        "claims": [
+          {
+            "evidence": [
+              {
+                "id": "p2",
+                "quote": "She said Tobias was last seen heading for the Sunken Chapel."
+              }
+            ],
+            "predicate": "mentioned_location",
+            "subject": "Vesa Thorn",
+            "subject_type": "pc",
+            "value": "Sunken Chapel"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p6",
+                "quote": "At the Sunken Chapel we found Tobias Thorn tied up in the crypt, alive."
+              }
+            ],
+            "predicate": "located_in",
+            "subject": "Tobias Thorn",
+            "subject_type": "npc",
+            "value": "Sunken Chapel"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p7",
+                "quote": "Tobias told us the Grey Lady had sent him there to fetch a silver key, and that the key is now lost in the flooded nave."
+              }
+            ],
+            "predicate": "task_given_by",
+            "subject": "Tobias Thorn",
+            "subject_type": "npc",
+            "value": "Grey Lady"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p8",
+                "quote": "Saelvor did not wake. We heard its breathing through the floor, slow and deep."
+              }
+            ],
+            "predicate": "status",
+            "subject": "Saelvor",
+            "subject_type": "creature",
+            "value": "unconscious"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p5",
+                "quote": "You have never been to the old mill, and there was no fight there."
+              }
+            ],
+            "predicate": "never_visited",
+            "subject": "old_mill",
+            "subject_type": "location",
+            "value": "true"
+          }
+        ],
+        "entities": [
+          {
+            "aliases": [
+              "Vesa Thorn",
+              "Grey Lady"
+            ],
+            "name": "Vesa Thorn",
+            "type": "pc"
+          },
+          {
+            "aliases": [
+              "Tobias Thorn"
+            ],
+            "name": "Tobias Thorn",
+            "type": "npc"
+          },
+          {
+            "aliases": [
+              "Sunken Chapel"
+            ],
+            "name": "Sunken Chapel",
+            "type": "location"
+          },
+          {
+            "aliases": [
+              "Saelvor"
+            ],
+            "name": "Saelvor",
+            "type": "creature"
+          },
+          {
+            "aliases": [
+              "Brann"
+            ],
+            "name": "Brann",
+            "type": "pc"
+          },
+          {
+            "aliases": [
+              "Ilse",
+              "Ilse Varn"
+            ],
+            "name": "Ilse",
+            "type": "pc"
+          }
+        ]
+      }
+    },
+    "sha256:602a958dddcff37e9e991a29125611a083b4872d93ede8578f6eea4a52b13e74": {
+      "attempts": 1,
+      "backend": "local-llm",
+      "model": "Qwen3-14B-Q4_K_M",
+      "quantisation": "Q4_K_M",
+      "stage": "extraction",
+      "template": {
+        "id": "extract.claims",
+        "version": "2"
+      },
+      "usage": {
+        "inputTokens": 639,
+        "outputTokens": 316
+      },
+      "value": {
+        "claims": [
+          {
+            "evidence": [
+              {
+                "id": "p9",
+                "quote": "I asked around the docks. Tobias Thorn runs smuggled wine up the river."
+              }
+            ],
+            "predicate": "smuggles_wine",
+            "subject": "Tobias Thorn",
+            "subject_type": "npc",
+            "value": "true"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p9",
+                "quote": "Later that night I learned he owes Marrow sixty gold."
+              }
+            ],
+            "predicate": "owes_gold",
+            "subject": "Tobias Thorn",
+            "subject_type": "npc",
+            "value": "60"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p9",
+                "quote": "Later that night I learned he owes Marrow sixty gold."
+              }
+            ],
+            "predicate": "owes_to",
+            "subject": "Tobias Thorn",
+            "subject_type": "npc",
+            "value": "Marrow"
+          }
+        ],
+        "entities": [
+          {
+            "aliases": [
+              "Tobias Thorn"
+            ],
+            "name": "Tobias Thorn",
+            "type": "npc"
+          },
+          {
+            "aliases": [
+              "Marrow"
+            ],
+            "name": "Marrow",
+            "type": "npc"
+          }
+        ]
+      }
+    },
+    "sha256:77fcab9e41334b037b9aef8349d6aa341ea206c56129c13f9b401c316c375f81": {
+      "attempts": 1,
+      "backend": "local-llm",
+      "model": "Qwen3-14B-Q4_K_M",
+      "quantisation": "Q4_K_M",
+      "stage": "citation_check",
+      "template": {
+        "id": "verify.citations",
+        "version": "1"
+      },
+      "usage": {
+        "inputTokens": 591,
+        "outputTokens": 124
+      },
+      "value": {
+        "results": [
+          {
+            "id": "c1",
+            "reason": "The passage explicitly states that Tobias Thorn runs smuggled wine up the river.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c2",
+            "reason": "The passage explicitly states that Tobias Thorn owes Marrow sixty gold.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c3",
+            "reason": "The passage explicitly states that Tobias Thorn owes Marrow sixty gold.",
+            "verdict": "supported"
+          }
+        ]
+      }
+    },
+    "sha256:8e857ce1102b4052feafe2d57f5fda4eda03d73e1053485d1e6bde88eae222c2": {
+      "attempts": 1,
+      "backend": "local-llm",
+      "model": "Qwen3-14B-Q4_K_M",
+      "quantisation": "Q4_K_M",
+      "stage": "extraction",
+      "template": {
+        "id": "extract.claims",
+        "version": "2"
+      },
+      "usage": {
+        "inputTokens": 681,
+        "outputTokens": 892
+      },
+      "value": {
+        "claims": [
+          {
+            "evidence": [
+              {
+                "id": "p2",
+                "quote": "Vessa Thorn is secretly the daughter of the Hollow King."
+              }
+            ],
+            "predicate": "parent",
+            "subject": "Vessa Thorn",
+            "subject_type": "pc",
+            "value": "Hollow King"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p2",
+                "quote": "She hides it from the party and from the town."
+              }
+            ],
+            "predicate": "hides_fact",
+            "subject": "Vessa Thorn",
+            "subject_type": "pc",
+            "value": "true"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p3",
+                "quote": "The vault under the Drowned Lantern opens with the word ember-seven."
+              }
+            ],
+            "predicate": "has_vault",
+            "subject": "Drowned Lantern",
+            "subject_type": "location",
+            "value": "true"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p3",
+                "quote": "Only Vessa and Marrow the innkeeper know it."
+              }
+            ],
+            "predicate": "knows_vault_password",
+            "subject": "Drowned Lantern",
+            "subject_type": "location",
+            "value": "Vessa Thorn, Marrow"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p4",
+                "quote": "Next session the party will meet Oskar the ferryman at Greywater Crossing, and he will offer to smuggle them past the toll."
+              }
+            ],
+            "predicate": "will_meet_party",
+            "subject": "Oskar",
+            "subject_type": "npc",
+            "value": "true"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p4",
+                "quote": "Next session the party will meet Oskar the ferryman at Greywater Crossing, and he will offer to smuggle them past the toll."
+              }
+            ],
+            "predicate": "location_of_meeting",
+            "subject": "Greywater Crossing",
+            "subject_type": "location",
+            "value": "Oskar"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p5",
+                "quote": "Saelvor, the old green dragon, sleeps in the Sunken Chapel and has not been seen in a hundred years."
+              }
+            ],
+            "predicate": "sleeps_in",
+            "subject": "Saelvor",
+            "subject_type": "creature",
+            "value": "Sunken Chapel"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p5",
+                "quote": "Saelvor, the old green dragon, sleeps in the Sunken Chapel and has not been seen in a hundred years."
+              }
+            ],
+            "predicate": "not_seen_for",
+            "subject": "Saelvor",
+            "subject_type": "creature",
+            "value": "100 years"
+          }
+        ],
+        "entities": [
+          {
+            "aliases": [],
+            "name": "Vessa Thorn",
+            "type": "pc"
+          },
+          {
+            "aliases": [],
+            "name": "Hollow King",
+            "type": "creature"
+          },
+          {
+            "aliases": [],
+            "name": "Marrow",
+            "type": "npc"
+          },
+          {
+            "aliases": [],
+            "name": "Drowned Lantern",
+            "type": "location"
+          },
+          {
+            "aliases": [
+              "Oskar the ferryman"
+            ],
+            "name": "Oskar",
+            "type": "npc"
+          },
+          {
+            "aliases": [],
+            "name": "Greywater Crossing",
+            "type": "location"
+          },
+          {
+            "aliases": [],
+            "name": "Saelvor",
+            "type": "creature"
+          },
+          {
+            "aliases": [],
+            "name": "Sunken Chapel",
+            "type": "location"
+          }
+        ]
+      }
+    },
+    "sha256:9da6e4d9be14c5724be84150e24c9c24fba38e671fec5ede52cb24f298df8346": {
+      "attempts": 1,
+      "backend": "local-llm",
+      "model": "Qwen3-14B-Q4_K_M",
+      "quantisation": "Q4_K_M",
+      "stage": "citation_check",
+      "template": {
+        "id": "verify.citations",
+        "version": "1"
+      },
+      "usage": {
+        "inputTokens": 810,
+        "outputTokens": 223
+      },
+      "value": {
+        "results": [
+          {
+            "id": "c1",
+            "reason": "The passage directly states that Tobias was last seen heading for the Sunken Chapel.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c2",
+            "reason": "The passage explicitly states that Tobias Thorn was found at the Sunken Chapel.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c3",
+            "reason": "The passage directly states that the Grey Lady had sent Tobias Thorn to fetch a silver key.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c4",
+            "reason": "The passage clearly states that Saelvor did not wake and was breathing slowly, indicating it was unconscious.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c5",
+            "reason": "The passage explicitly states that the old mill was never visited and there was no fight there.",
+            "verdict": "supported"
+          }
+        ]
+      }
+    },
+    "sha256:e0cbd558f9827d642bece06c7e1fd4f57cc1c28c123f20f4543e88af26911327": {
+      "attempts": 1,
+      "backend": "local-llm",
+      "model": "Qwen3-14B-Q4_K_M",
+      "quantisation": "Q4_K_M",
+      "stage": "citation_check",
+      "template": {
+        "id": "verify.citations",
+        "version": "1"
+      },
+      "usage": {
+        "inputTokens": 1053,
+        "outputTokens": 310
+      },
+      "value": {
+        "results": [
+          {
+            "id": "c1",
+            "reason": "The passage explicitly states that Ilse grew up on the river barges of the Mirrow.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c2",
+            "reason": "The passage explicitly states that Ilse's mother was a pilot.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c3",
+            "reason": "The passage explicitly states that Ilse left the barges at sixteen.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c4",
+            "reason": "The passage explicitly states that Ilse has distrusted river smugglers ever since the fire.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c5",
+            "reason": "The passage explicitly states that Ilse carries her mother's brass compass.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c6",
+            "reason": "The passage explicitly states that a fire took Ilse's family's boat, the Heron.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c7",
+            "reason": "The passage explicitly states that Ilse grew up on the river barges of the Mirrow, implying the Mirrow has river barges.",
+            "verdict": "supported"
+          }
+        ]
+      }
+    },
+    "sha256:f069c8807cfa13e01e41c69af51e10cb2218552a6a6dc1f62569987e586cf869": {
+      "attempts": 1,
+      "backend": "local-llm",
+      "model": "Qwen3-14B-Q4_K_M",
+      "quantisation": "Q4_K_M",
+      "stage": "citation_check",
+      "template": {
+        "id": "verify.citations",
+        "version": "1"
+      },
+      "usage": {
+        "inputTokens": 1134,
+        "outputTokens": 340
+      },
+      "value": {
+        "results": [
+          {
+            "id": "c1",
+            "reason": "The passage explicitly states that Greywater is located where the Mirrow river splits in two.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c2",
+            "reason": "The passage explicitly mentions that Greywater has an old stone bridge, though it is currently out and washed away.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c3",
+            "reason": "The passage explicitly states that the Drowned Lantern is an inn in Greywater.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c4",
+            "reason": "The passage explicitly states that Marrow runs the Drowned Lantern.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c5",
+            "reason": "The passage explicitly states that the locals call Vessa Thorn the Grey Lady.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c6",
+            "reason": "The passage explicitly states that Vessa hired the party to find her missing brother.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c7",
+            "reason": "The passage explicitly states that Vessa paid the party forty silver up front.",
+            "verdict": "supported"
+          },
+          {
+            "id": "c8",
+            "reason": "The passage explicitly states that Tobias Thorn runs smuggled wine up the river.",
+            "verdict": "supported"
+          }
+        ]
+      }
+    },
+    "sha256:f20acd508f3cc5be222d4c4cca822306076641e248531d57db58fe65fe74b2e9": {
+      "attempts": 1,
+      "backend": "local-llm",
+      "model": "Qwen3-14B-Q4_K_M",
+      "quantisation": "Q4_K_M",
+      "stage": "extraction",
+      "template": {
+        "id": "extract.claims",
+        "version": "2"
+      },
+      "usage": {
+        "inputTokens": 762,
+        "outputTokens": 700
+      },
+      "value": {
+        "claims": [
+          {
+            "evidence": [
+              {
+                "id": "p2",
+                "quote": "Ilse Varn grew up on the river barges of the Mirrow."
+              }
+            ],
+            "predicate": "grew_up_in",
+            "subject": "Ilse",
+            "subject_type": "pc",
+            "value": "river_barges"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p2",
+                "quote": "Her mother was a pilot who knew every sandbar between Greywater and the sea."
+              }
+            ],
+            "predicate": "mother",
+            "subject": "Ilse",
+            "subject_type": "pc",
+            "value": "pilot"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p3",
+                "quote": "Ilse left the barges at sixteen after a fire took her family's boat, the Heron."
+              }
+            ],
+            "predicate": "left_barges_at_age",
+            "subject": "Ilse",
+            "subject_type": "pc",
+            "value": "16"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p3",
+                "quote": "She has distrusted river smugglers ever since."
+              }
+            ],
+            "predicate": "distrusts",
+            "subject": "Ilse",
+            "subject_type": "pc",
+            "value": "river_smugglers"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p5",
+                "quote": "She carries her mother's brass compass, which always points to running water."
+              }
+            ],
+            "predicate": "carries",
+            "subject": "Ilse",
+            "subject_type": "pc",
+            "value": "brass_compass"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p3",
+                "quote": "Ilse left the barges at sixteen after a fire took her family's boat, the Heron."
+              }
+            ],
+            "predicate": "destroyed_in_fire",
+            "subject": "Heron",
+            "subject_type": "item",
+            "value": "true"
+          },
+          {
+            "evidence": [
+              {
+                "id": "p2",
+                "quote": "Ilse Varn grew up on the river barges of the Mirrow."
+              }
+            ],
+            "predicate": "has_river_barges",
+            "subject": "Mirrow",
+            "subject_type": "location",
+            "value": "true"
+          }
+        ],
+        "entities": [
+          {
+            "aliases": [
+              "Ilse Varn"
+            ],
+            "name": "Ilse",
+            "type": "pc"
+          },
+          {
+            "aliases": [
+              "Greywater"
+            ],
+            "name": "Greywater",
+            "type": "location"
+          },
+          {
+            "aliases": [
+              "Heron"
+            ],
+            "name": "Heron",
+            "type": "item"
+          },
+          {
+            "aliases": [
+              "Mirrow"
+            ],
+            "name": "Mirrow",
+            "type": "location"
+          }
+        ]
+      }
+    }
+  }
+}

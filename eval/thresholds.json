@@ -1,4 +1,39 @@
 {
-  "pending": ["scripted-text"],
-  "sets": {}
+  "pending": [],
+  "sets": {
+    "scripted-text": {
+      "claimPrecision": {
+        "min": 0.793,
+        "margin": 0.05
+      },
+      "claimRecall": {
+        "min": 0.743,
+        "margin": 0.05
+      },
+      "citationAccuracy": {
+        "min": 0.912,
+        "margin": 0.05
+      },
+      "verifierAccuracy": {
+        "min": 0.793,
+        "margin": 0.05
+      },
+      "entityResolutionPrecision": {
+        "min": 0.95,
+        "margin": 0.05
+      },
+      "entityResolutionRecall": {
+        "min": 0.899,
+        "margin": 0.05
+      },
+      "visibilityAccuracy": {
+        "min": 0.912,
+        "margin": 0.05
+      },
+      "plannedAccuracy": {
+        "min": 0.912,
+        "margin": 0.05
+      }
+    }
+  }
 }

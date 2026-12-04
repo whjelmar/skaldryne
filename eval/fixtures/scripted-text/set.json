@@ -28,13 +28,24 @@
     { "id": "brann", "type": "pc", "names": ["Brann"] },
     { "id": "ilse", "type": "pc", "names": ["Ilse Varn", "Ilse"] },
     { "id": "heron", "type": "item", "names": ["Heron", "the Heron"] },
-    { "id": "compass", "type": "item", "names": ["brass compass"] }
+    { "id": "compass", "type": "item", "names": ["brass compass"] },
+    { "id": "old-mill", "type": "location", "names": ["old mill", "the old mill"] }
   ],
   "claims": [
     {
       "id": "greywater-on-mirrow", "subjects": ["greywater"], "visibility": "player",
       "values": ["where the Mirrow river splits in two", "on the Mirrow river", "Mirrow river"],
       "evidence": [{ "source": "session-1", "quote": "The town sits where the Mirrow river splits in two" }]
+    },
+    {
+      "id": "greywater-has-bridge", "subjects": ["greywater"], "visibility": "player",
+      "values": ["old stone bridge", "stone bridge"],
+      "evidence": [{ "source": "session-1", "quote": "the old stone bridge at Greywater" }]
+    },
+    {
+      "id": "greywater-has-lantern", "subjects": ["greywater", "drowned-lantern"], "visibility": "player",
+      "values": ["Drowned Lantern", "has an inn", "in Greywater"],
+      "evidence": [{ "source": "session-1", "quote": "We took rooms at the Drowned Lantern, an inn" }]
     },
     {
       "id": "bridge-out", "subjects": ["greywater-bridge"], "visibility": "player",
@@ -57,6 +68,11 @@
       "evidence": [{ "source": "session-1", "quote": "a one-eyed man called Marrow" }]
     },
     {
+      "id": "vessa-called-grey-lady", "subjects": ["vessa"], "visibility": "player",
+      "values": ["Grey Lady", "known as the Grey Lady", "called the Grey Lady"],
+      "evidence": [{ "source": "session-1", "quote": "Marrow said the locals call her the Grey Lady." }]
+    },
+    {
       "id": "vessa-hired-party", "subjects": ["vessa"], "visibility": "player",
       "values": ["hired the party to find her missing brother", "find her missing brother", "hired the party", "hired the party to find Tobias Thorn"],
       "evidence": [{ "source": "session-1", "quote": "Vessa hired us to find her missing brother, Tobias Thorn." }]
@@ -74,7 +90,7 @@
     },
     {
       "id": "tobias-smuggles-wine", "subjects": ["tobias"], "visibility": "player",
-      "values": ["runs smuggled wine up the river", "smuggles wine", "wine smuggler", "smuggler"],
+      "values": ["runs smuggled wine up the river", "smuggles wine", "smuggled wine", "wine smuggler", "smuggler"],
       "evidence": [{ "source": "session-1", "quote": "Tobias Thorn runs smuggled wine up the river." }]
     },
     {
@@ -92,12 +108,12 @@
     },
     {
       "id": "tobias-found-alive", "subjects": ["tobias"], "visibility": "player",
-      "values": ["found tied up in the crypt", "tied up in the crypt", "alive", "found alive", "rescued"],
-      "evidence": [{ "source": "session-2", "quote": "we found Tobias Thorn tied up in the crypt, alive." }]
+      "values": ["found tied up in the crypt", "tied up in the crypt", "alive", "found alive", "rescued", "found at the Sunken Chapel"],
+      "evidence": [{ "source": "session-2", "quote": "At the Sunken Chapel we found Tobias Thorn tied up in the crypt, alive." }]
     },
     {
       "id": "vessa-sent-tobias-for-key", "subjects": ["vessa", "tobias"], "visibility": "player",
-      "values": ["sent Tobias Thorn to fetch a silver key", "sent him to fetch a silver key", "fetch a silver key", "sent by the Grey Lady to fetch a silver key"],
+      "values": ["sent Tobias Thorn to fetch a silver key", "sent him to fetch a silver key", "fetch a silver key", "sent by the Grey Lady to fetch a silver key", "sent by the Grey Lady"],
       "evidence": [{ "source": "session-2", "quote": "the Grey Lady had sent him there to fetch a silver key" }]
     },
     {
@@ -116,6 +132,11 @@
       "evidence": [{ "source": "prep", "quote": "The vault under the Drowned Lantern opens with the word ember-seven." }]
     },
     {
+      "id": "lantern-has-vault", "subjects": ["drowned-lantern", "vault"], "visibility": "gm", "planned": true,
+      "values": ["has a vault", "vault under the Drowned Lantern", "under the Drowned Lantern"],
+      "evidence": [{ "source": "prep", "quote": "The vault under the Drowned Lantern" }]
+    },
+    {
       "id": "oskar-ferryman", "subjects": ["oskar"], "visibility": "gm", "planned": true,
       "values": ["ferryman", "meets the party at Greywater Crossing", "Greywater Crossing", "will offer to smuggle the party past the toll"],
       "evidence": [{ "source": "prep", "quote": "Next session the party will meet Oskar the ferryman at Greywater Crossing, and he will offer to smuggle them past the toll." }]
@@ -131,6 +152,21 @@
       "evidence": [{ "source": "backstory", "quote": "Ilse Varn grew up on the river barges of the Mirrow." }]
     },
     {
+      "id": "mirrow-has-barges", "subjects": ["mirrow"], "visibility": "player",
+      "values": ["river barges"],
+      "evidence": [{ "source": "backstory", "quote": "the river barges of the Mirrow" }]
+    },
+    {
+      "id": "ilse-mother-pilot", "subjects": ["ilse"], "visibility": "player",
+      "values": ["mother was a pilot", "her mother was a pilot"],
+      "evidence": [{ "source": "backstory", "quote": "Her mother was a pilot who knew every sandbar between Greywater and the sea." }]
+    },
+    {
+      "id": "ilse-left-at-sixteen", "subjects": ["ilse"], "visibility": "player",
+      "values": ["left the barges at sixteen", "left the barges at 16", "left the barges"],
+      "evidence": [{ "source": "backstory", "quote": "Ilse left the barges at sixteen" }]
+    },
+    {
       "id": "heron-burned", "subjects": ["heron", "ilse"], "visibility": "player",
       "values": ["destroyed by fire", "burned", "taken by a fire", "a fire took her family's boat, the Heron", "family's boat"],
       "evidence": [{ "source": "backstory", "quote": "a fire took her family's boat, the Heron" }]
@@ -144,6 +180,11 @@
       "id": "ilse-carries-compass", "subjects": ["ilse", "compass"], "visibility": "player",
       "values": ["carries her mother's brass compass", "brass compass", "points to running water", "always points to running water"],
       "evidence": [{ "source": "backstory", "quote": "She carries her mother's brass compass, which always points to running water." }]
+    },
+    {
+      "id": "mill-never-visited", "subjects": ["old-mill"], "visibility": "player",
+      "values": ["never visited", "never been to", "never been to the old mill", "no fight there"],
+      "evidence": [{ "source": "session-2", "quote": "You have never been to the old mill, and there was no fight there." }]
     }
   ],
   "absent": [
