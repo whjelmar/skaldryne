@@ -1,0 +1,15 @@
+{
+  "backends": {
+    "local-llm": {
+      "kind": "openai-compatible",
+      "baseUrl": "http://127.0.0.1:8080/v1",
+      "model": "Qwen3-14B-Q4_K_M",
+      "structuredOutput": "json_schema",
+      "contextTokens": 16384,
+      "defaultMaxOutputTokens": 4096,
+      "timeoutMs": 600000,
+      "requestOptions": { "temperature": 0 }
+    }
+  },
+  "stages": { "default": "local-llm" }
+}
